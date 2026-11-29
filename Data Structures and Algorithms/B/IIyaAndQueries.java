@@ -4,35 +4,26 @@ import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
 public class IIyaAndQueries {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException{
         BufferedReader bf = new BufferedReader(new InputStreamReader(System.in));
-        String s = bf.readLine();
+        String s = bf.readLine().trim();
         int m = Integer.parseInt(bf.readLine());
-        int queries[][] = new int[m][2];
 
-        int prefix[] = new int[s.length()];
-        for (int i = 1; i < s.length(); i++) {
-            prefix[i] = prefix[i - 1];
-
-            if (s.charAt(i) == s.charAt(i - 1)) {
-                prefix[i]++;
-            }
+        int n = s.length();
+        int pre[] = new int[n];
+        for(int i = 1; i < n; i++){
+            pre[i] = pre[i-1] + (s.charAt(i)==s.charAt(i-1)?1:0);
         }
-        int ans[] = new int[m];
-        for (int i = 0; i < m; i++) {
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0; i < m; i++){
             StringTokenizer st = new StringTokenizer(bf.readLine());
-            for (int j = 0; j < 2; j++) {
-                queries[i][j] = Integer.parseInt(st.nextToken());
-            }
+            int l = Integer.parseInt(st.nextToken()) - 1;
+            int r = Integer.parseInt(st.nextToken()) - 1;
+            sb.append(pre[r]-pre[l]).append("\n");
         }
 
-        for (int i = 0; i < m; i++) {
-            ans[i] = prefix[queries[i][1] - 1] - prefix[queries[i][0] - 1];
-        }
+        System.out.print(sb);
 
-        for (int i : ans) {
-            System.out.println(i);
-        }
         bf.close();
     }
 }
